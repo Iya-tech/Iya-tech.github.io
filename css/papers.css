@@ -1,0 +1,27 @@
+/* Paper objects that show up on more than one page. Sizes are in em, so one font-size scales the whole object. */
+.parcel { display: block; padding: 1.1em; background: var(--paper); color: var(--ink); font-size: calc(var(--size) / 24); line-height: 1.25; box-shadow: 0 .15em .4em #3b2a1250, 0 .7em 1.4em #3b2a1220; text-decoration: none; }
+.parcel strong { display: block; margin-bottom: .32em; font: italic 700 2em/1.06 var(--serif); }
+.parcel .rows { display: grid; grid-template-columns: 1.15fr 1fr; margin-bottom: .9em; border: .13em solid; }
+.parcel .rows span { padding: .3em .55em; border: .06em solid; font-weight: 700; }
+.parcel small { display: block; font-size: .84em; font-weight: 400; }
+.parcel img { width: 100%; }
+.parcel .bars { height: 2.7em; margin-top: .8em; background: linear-gradient(90deg, currentColor 0 7%, #0000 7% 13%, currentColor 13% 17%, #0000 17% 28%, currentColor 28% 41%, #0000 41% 46%, currentColor 46% 53%, #0000 53% 64%, currentColor 64% 68%, #0000 68% 75%, currentColor 75% 89%, #0000 89%) 0 0/20% 100%; }
+
+.polaroid { display: block; padding: .8em .8em 0; background: var(--paper); color: var(--ink); font-size: calc(var(--size) / 20); box-shadow: 0 .15em .4em #3b2a1250, 0 .6em 1.2em #3b2a1220; text-decoration: none; }
+.polaroid img { width: 100%; }
+.polaroid span { display: block; padding: .42em 0 .55em; text-align: center; font: 400 1.4em/1.25 var(--serif); }
+
+/* A screenshot. Opens bigger when clicked (zoom.js). */
+.shot { position: relative; display: block; padding: 9px; background: var(--paper); box-shadow: 0 2px 5px #3b2a1248, 0 10px 20px #3b2a121c; rotate: var(--r, 0deg); cursor: zoom-in; transition: scale .5s var(--settle); }
+.shot:hover { scale: 1.015; }
+.shot > img:first-child { width: 100%; }
+.shot .tape, .shot .clip { position: absolute; max-width: none; pointer-events: none; }
+.shot .tape { width: 118px; top: -21px; left: calc(50% - 59px); rotate: -3deg; }
+.shot .clip { width: 40px; top: -26px; left: 34px; rotate: 5deg; }
+
+.viewer { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 16px; border: 0; background: none; display: none; place-items: center; cursor: zoom-out; }
+.viewer[open] { display: grid; }
+.viewer::backdrop { background: #1c1f12d9; }
+.viewer img { max-width: min(1378px, 100%); max-height: calc(100dvh - 92px); padding: 9px; background: var(--paper); }
+.viewer.tall[open] { display: block; overflow-y: auto; text-align: center; } .viewer.tall img { width: min(900px, 100%); max-height: none; margin: 0 auto 70px; }
+.viewer button { position: fixed; bottom: 14px; left: 50%; translate: -50% 0; }

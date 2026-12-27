@@ -1,0 +1,105 @@
+/* The start page: a folder that opens into a full-screen spread.
+   One unit (--u) is 1/128 of a laptop screen or 1/39 of a phone screen.
+   To move a paper, change its numbers in "Where things sit": x, y, width, turn. */
+.home { position: relative; z-index: 1; overflow: hidden; height: 100svh; min-height: 480px; --u: min(calc(100vw / 128), calc(100svh / 72)); }
+.world { position: absolute; left: 50%; top: 50%; width: calc(128 * var(--u)); height: calc(72 * var(--u)); translate: -50% -50%;
+  --bx: 63; --by: 5; --bw: 57; --bh: 64;    /* one half of the open folder */
+  --cx: 47; --cy: 13; --cw: 34; --ch: 48; } /* the closed folder */
+.world > * { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); rotate: var(--r, 0deg); z-index: 5; color: var(--ink); }
+.world .lift img, .cover img { width: 100%; pointer-events: none; }
+.thing > .lift { display: block; transition: transform .7s var(--settle); }
+a.thing { text-decoration: none; }
+a.thing:hover, a.thing:focus-visible { z-index: 12; }
+a.thing:hover > .lift, a.thing:focus-visible > .lift { transform: translateY(calc(-1 * var(--u))) rotate(var(--tilt, -2deg)) scale(1.045); }
+.thing.held { cursor: grabbing; z-index: 14; }
+
+/* Folder */
+.world > .back, .world > .cover { left: calc(var(--bx) * var(--u)); top: calc(var(--by) * var(--u)); width: calc(var(--bw) * var(--u)); height: calc(var(--bh) * var(--u)); transform-origin: 0 50%; z-index: 1; }
+.back, .cover .inside { background: url(../img/linen.webp); border-radius: 0 calc(1.4 * var(--u)) calc(1.4 * var(--u)) 0; box-shadow: 0 .5vw 1.6vw #2b1a0a4d; }
+.cover { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; transform-style: preserve-3d; transform: perspective(calc(190 * var(--u))) translate(0, 0) scale(1, 1) rotateY(-180deg); }
+.cover > span { position: absolute; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.cover .inside { inset: 0; transform: rotateY(180deg); border-radius: calc(1.4 * var(--u)) 0 0 calc(1.4 * var(--u)); }
+.cover .front { left: 0; top: 0; width: calc(var(--cw) * var(--u)); height: calc(var(--ch) * var(--u)); transform-origin: 0 0; transform: scale(calc(var(--bw) / var(--cw)), calc(var(--bh) / var(--ch))); padding: calc(1.2 * var(--u)) calc(1.2 * var(--u)) calc(1.2 * var(--u)) calc(2.6 * var(--u)); background: linear-gradient(90deg, #5a200680 calc(1.5 * var(--u)), #0000 calc(1.7 * var(--u))), url(../img/linen.webp); border-radius: calc(.4 * var(--u)) calc(1.2 * var(--u)) calc(1.2 * var(--u)) calc(.4 * var(--u)); }
+.cover .front > img { height: 100%; object-fit: cover; object-position: 60% 100%; }
+.plate { position: absolute; left: 16%; right: 10%; top: 9%; padding: calc(1.7 * var(--u)) var(--u) calc(1.5 * var(--u)); background: url(../img/paper.webp); outline: 2px solid var(--copper); outline-offset: calc(-.7 * var(--u)); font: italic 700 calc(2.9 * var(--u))/1.08 var(--serif); }
+.plate em { display: block; margin-top: calc(.7 * var(--u)); font: 400 calc(1.9 * var(--u))/1.1 var(--serif); color: var(--copper); }
+
+/* What is on the papers */
+.world h1 { font-size: calc(6 * var(--u)); line-height: 1.06; }
+.intro { font-size: max(15px, calc(1.95 * var(--u))); line-height: 1.38; margin: 0; }
+.voice { padding: calc(10 * var(--u)) calc(1.5 * var(--u)) calc(1.4 * var(--u)); background: #ecb5c6; font: 400 max(16px, calc(1.9 * var(--u)))/1.25 var(--serif); text-align: center; box-shadow: 0 .2vw .5vw #3b2a1240; }
+.postmark { fill: none; stroke: var(--copper); stroke-width: 4; opacity: .85; }
+.postmark text { fill: var(--copper); stroke: none; font-family: var(--serif); text-anchor: middle; }
+.wing { transform-origin: 50px 40px; }
+.world > .butterfly { z-index: 16; transition: translate 1.1s cubic-bezier(.45, 0, .15, 1); pointer-events: none; }
+
+/* The photo swings aside and shows the card behind it */
+.world > .sofia { z-index: 8; }
+.world > .voice { z-index: 7; transition: transform .8s var(--settle); pointer-events: none; }
+.sofia .lift { transform-origin: 20% 90%; padding: var(--u); background: var(--paper); box-shadow: 0 .2vw .5vw #3b2a1250, 0 .6vw 1.4vw #3b2a1220; }
+.sofia .lift img { aspect-ratio: 4/5; object-fit: cover; object-position: 60% 100%; }
+@media (hover: hover) { .sofia:hover .lift { transform: translate(calc(1 * var(--u)), calc(-.6 * var(--u))) rotate(-3deg); } .sofia:hover ~ .voice { transform: translate(calc(1 * var(--u)), calc(1 * var(--u))) rotate(4deg); } }
+
+/* Where things sit: laptop */
+.sheet     { --x: 2;    --y: 3;    --w: 60; --h: 67.4; --r: -1deg; }
+.world > .sheet { z-index: 3; }
+.doily     { --x: 60;   --y: 8;    --w: 61; --h: 58; --r: 1.5deg; }
+.world > .doily { z-index: 2; }
+.name      { --x: 8.5;  --y: 12;   --w: 40; --r: -1deg; }
+.intro     { --x: 8.8;  --y: 29.5; --w: 27; --r: -1deg; }
+.sofia     { --x: 38.5; --y: 18.5; --w: 29; --h: 36.8; --r: -2.5deg; }
+.voice     { --x: 41;   --y: 47;   --w: 24; --r: 1.5deg; }
+.bouquet   { --x: 9;    --y: 45;   --w: 15.5; --r: -12deg; }
+.strip     { --x: 9;    --y: 58;   --w: 12; --r: -14deg; }
+.postmark  { --x: 25.5; --y: 50.5; --w: 11; --r: -16deg; }
+.to-dms    { --x: 74;   --y: 10;   --w: 26; --r: 1.5deg; }
+.ribbon    { --x: 93;   --y: 5.2;  --w: 11; --r: 14deg; }
+.to-alaga  { --x: 102; --y: 13;  --w: 18; --r: 5deg; --tilt: 2deg; }
+.to-binny  { --x: 69.5; --y: 41.5; --w: 15.5; --r: -4deg; }
+.to-cocoon { --x: 106.4; --y: 46.6; --w: 11.4; --r: 4deg; }
+.to-campus { --x: 86.5; --y: 48;   --w: 19; --r: 2.5deg; }
+.strawberry { --x: 68.8; --y: 30.5; --w: 5.2; --r: 12deg; }
+.mushroom  { --x: 115.5; --y: 58.5; --w: 12; --r: 5deg; }
+.snap      { --x: 113;  --y: -5;   --w: 21; --r: 13deg; }
+.teacup    { --x: -2.5; --y: 60;   --w: 15; --r: -6deg; }
+.pin       { --x: 51;   --y: .8;   --w: 3.4; --r: 7deg; }
+.bee       { --x: 50.5; --y: 12.5; --w: 5.4; --r: -10deg; }
+.butterfly { --x: 65.5; --y: 21.5; --w: 6;  --r: 16deg; }
+.world > .to-dms, .world > .strip { z-index: 6; } .world > .ribbon { z-index: 9; } .world > .strawberry { z-index: 9; }
+
+/* Where things sit: phone (39 units across, and it scrolls) */
+@media (max-aspect-ratio: 1/1), (max-width: 700px) {
+  .home { --u: calc(min(100vw, 640px) / 39); height: calc(172 * var(--u)); }
+  .world { top: 0; width: calc(39 * var(--u)); height: calc(172 * var(--u)); translate: -50% 0; --bx: 1.2; --by: 5; --bw: 36.6; --bh: 164; --cx: 5; --cy: 17; --cw: 29; --ch: 41; }
+  .world h1 { font-size: calc(5.7 * var(--u)); }
+  .intro { font-size: max(17px, calc(1.95 * var(--u))); }
+  .sheet { --x: .3; --y: 5.5; --w: 38; --h: 42.7; }
+  .doily { --x: .8; --y: 56; --w: 37.4; --h: 35.5; --r: 1deg; }
+  .name { --x: 3.6; --y: 9.6; --w: 33; }
+  .sofia { --x: 6; --y: 23.2; --w: 27.5; --h: 35; }
+  .intro { --x: 5.2; --y: 62; --w: 29.5; --r: 0deg; }
+  .bouquet { --x: 29; --y: 16.6; --w: 8.4; --r: 12deg; } .world > .bouquet { z-index: 4; }
+  .to-dms { --x: 2.2; --y: 73.5; --w: 26.5; --r: -2deg; }
+  .ribbon { --x: 23.6; --y: 69.6; --w: 9; --r: 12deg; }
+  .strawberry { --x: 32.4; --y: 95.4; --w: 5.4; --r: 14deg; }
+  .to-alaga { --x: 21.4; --y: 109; --w: 15.6; --r: 4deg; }
+  .to-campus { --x: 1.8; --y: 111.5; --w: 19; --r: -4deg; }
+  .to-binny { --x: 3; --y: 127; --w: 17; --r: 3deg; }
+  .to-cocoon { --x: 21.8; --y: 139.5; --w: 14.6; --r: -3deg; }
+  .mushroom { --x: 7; --y: 155; --w: 10; --r: 5deg; } .world > .mushroom { z-index: 9; }
+  .pin { --x: 31.5; --y: 4.2; --w: 2.6; }
+  .butterfly { --x: 31; --y: 24; --w: 5; }
+  .voice, .strip, .postmark, .snap, .teacup, .bee { display: none; }
+}
+
+/* Closed folder. early.js adds .closed before the first paint; book.js takes it off. */
+.closed body { overflow: hidden; }
+.closed .late, .closed .nav { visibility: hidden; }
+.closed .cover { transform: perspective(calc(190 * var(--u))) translate(calc((var(--cx) - var(--bx)) * var(--u)), calc((var(--cy) + var(--ch) / 2 - var(--by) - var(--bh) / 2) * var(--u))) scale(calc(var(--cw) / var(--bw)), calc(var(--ch) / var(--bh))) rotateY(0deg); }
+.closed .world > .cover { z-index: 30; }
+.closed .back { transform: translate(calc((var(--cx) - var(--bx) + .3) * var(--u)), calc((var(--cy) + var(--ch) / 2 - var(--by) - var(--bh) / 2 + .5) * var(--u))) scale(calc(var(--cw) / var(--bw)), calc(var(--ch) / var(--bh))); }
+.closed .tucked { --fit: calc(var(--cw) / var(--w) * .93); transform: translate(calc((var(--cx) + var(--cw) / 2 - var(--x) - var(--w) / 2) * var(--u)), calc((var(--cy) + var(--ch) / 2 - var(--y) - var(--h) / 2) * var(--u))) scale(var(--fit)); transition: transform .8s var(--settle); }
+.closed .cover .front { transition: rotate .8s var(--settle); }
+.closed.peek .sheet { transform: translate(calc((var(--cx) + var(--cw) / 2 - var(--x) - var(--w) / 2 - 3) * var(--u)), calc((var(--cy) + var(--ch) / 2 - var(--y) - var(--h) / 2 + 3) * var(--u))) rotate(-9deg) scale(var(--fit)); }
+.closed.peek .doily { transform: translate(calc((var(--cx) + var(--cw) / 2 - var(--x) - var(--w) / 2 + 3.4) * var(--u)), calc((var(--cy) + var(--ch) / 2 - var(--y) - var(--h) / 2 - 4) * var(--u))) rotate(8deg) scale(var(--fit)); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }

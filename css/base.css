@@ -1,0 +1,68 @@
+/* Colors, type, and the pieces every page shares. */
+:root {
+  color-scheme: light dark;
+  --ink: #2a2a17;            /* text on paper */
+  --ink-soft: #5b5236;
+  --on-ground: light-dark(#2a2a17, #f7f0df);   /* text straight on the page background */
+  --on-ground-soft: light-dark(#5b4d2e, #d9cfb4);
+  --copper: #8f3610;
+  --copper-dark: #6b2608;
+  --paper: #fffdf6;
+  --pink: #f3c5d2;
+  --serif: 'Averia Serif Libre', Georgia, serif;
+  --settle: cubic-bezier(.22, 1, .36, 1);
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html { overflow-x: clip; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; overflow-x: clip; color: var(--on-ground);
+  font: 19px/1.55 'Alegreya Sans', system-ui, sans-serif;
+  background: light-dark(#dfe5c6, #2c3621);
+}
+h1, h2 { margin: 0; font: italic 700 clamp(38px, 4.8vw, 66px)/1.06 var(--serif); text-wrap: balance; }
+h2 { font-size: clamp(27px, 2.8vw, 37px); line-height: 1.15; }
+p { margin: 0 0 1em; max-width: 58ch; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 3px; }
+img, video, svg { display: block; max-width: 100%; }
+img, video { height: auto; }
+:focus-visible { outline: 3px solid light-dark(#8f3610, #f5b48a); outline-offset: 4px; border-radius: 3px; }
+.letter { font: 400 21px/1.45 var(--serif); }
+
+.button {
+  display: inline-flex; align-items: center; min-height: 46px; padding: 6px 20px; border: 0; border-radius: 5px;
+  background: var(--copper); color: #fff; font: 700 18px/1.2 'Alegreya Sans', system-ui, sans-serif; text-decoration: none; cursor: pointer;
+}
+.button:hover { background: var(--copper-dark); }
+.icon { display: inline-block; flex: none; width: 1.15em; height: 1.15em; margin-right: .5em; vertical-align: -.2em; fill: currentColor; }
+.button.plain { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px currentColor; }
+.button.plain:hover { background: #f8dfe6; }
+
+/* Name tag and folder tabs, always on top */
+.nav { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; justify-content: space-between; align-items: flex-start; padding: 0 max(2.4vw, 10px); pointer-events: none; }
+.nav a { pointer-events: auto; display: flex; align-items: center; color: var(--ink); font: 700 17px/1.4 var(--serif); text-decoration: none; }
+.nav .me { gap: 8px; margin-top: 10px; min-height: 44px; padding: 0 16px 0 12px; border-radius: 22px; background: var(--paper); box-shadow: 0 2px 5px #3b2a1240; font: 700 19px/1 var(--serif); }
+.nav .me img { width: auto; height: 36px; }
+.nav nav { display: flex; gap: 5px; }
+.nav nav a { height: 50px; padding: 6px 17px 0; border-radius: 0 0 11px 11px; background: #efc361; box-shadow: 0 2px 4px #3b2a1238; translate: 0 -7px; transition: translate .35s var(--settle); }
+.nav nav a:nth-child(2) { background: #ecb5c6; }
+.nav nav a:nth-child(3) { background: #c3d3a2; }
+.nav nav a:hover, .nav nav a[aria-current] { translate: 0 0; }
+.nav nav a[aria-current] { background: var(--paper); }
+@media (max-width: 480px) { .nav nav a { padding: 6px 10px 0; font-size: 15px; } .nav .me { padding: 0 12px; } .nav .me span { display: none; } }
+
+/* The surface behind everything. pages.js changes data-ground. */
+.ground { position: fixed; inset: 0; z-index: -1; background: url(../img/cloth.webp) 50% 0/310px; }
+.ground::after { content: ""; position: absolute; inset: 0; background: light-dark(#0000, #14180cc4); }
+.ground[data-ground=home] { background-size: clamp(230px, 24vw, 340px); }
+.ground[data-ground=dms] { background: url(../img/kraft.webp); }
+.ground[data-ground=alaga] { background: url(../img/mint.webp); }
+.ground[data-ground=binny] { background: radial-gradient(light-dark(#dfe6cc, #cdd8b6) 2px, #0000 2.6px) 0 0/30px 30px, url(../img/paper.webp); }
+.ground[data-ground=cocoon] { background: repeating-linear-gradient(90deg, #0000 0 38px, light-dark(#e2daf0, #d3c8e8) 38px 40px), url(../img/paper.webp); }
+.ground[data-ground=campus] { background: linear-gradient(90deg, #0000 7vw, #dc93ac 7vw calc(7vw + 2px), #0000 0), repeating-linear-gradient(#0000 0 35px, light-dark(#dde6cb, #cfdcb8) 35px 36px), url(../img/paper.webp); }
+.ground[data-ground=about] { background: linear-gradient(90deg, #0000 34px, #fffdf6 34px 38px, #0000 0), linear-gradient(90deg, #ecb5c6 38px, #0000 0), url(../img/paper.webp); }
+.ground[data-ground=contact] { background: url(../img/garden-wall.webp) 50% 40%/cover; }
+@media (max-width: 760px) { .ground[data-ground=about] { background: linear-gradient(90deg, #ecb5c6 9px, #fffdf6 9px 11px, #0000 0), url(../img/paper.webp); } .ground[data-ground=campus] { background: linear-gradient(90deg, #0000 9px, #dc93ac 9px 11px, #0000 0), repeating-linear-gradient(#0000 0 35px, light-dark(#dde6cb, #cfdcb8) 35px 36px), url(../img/paper.webp); } }
