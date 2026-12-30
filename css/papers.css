@@ -25,3 +25,14 @@
 .viewer img { max-width: min(1378px, 100%); max-height: calc(100dvh - 92px); padding: 9px; background: var(--paper); }
 .viewer.tall[open] { display: block; overflow-y: auto; text-align: center; } .viewer.tall img { width: min(900px, 100%); max-height: none; margin: 0 auto 70px; }
 .viewer button { position: fixed; bottom: 14px; left: 50%; translate: -50% 0; }
+
+/* The voice-over player (player.js). As wide as the screen allows, and never taller than it. */
+.player { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 26px 12px 12px; border: 0; background: none; display: none; place-items: center; overflow: auto; }
+.player[open] { display: grid; }
+.player::backdrop { background: #1c1f12d9; }
+.deck { position: relative; width: min(860px, 100%, max(260px, (100dvh - 200px) * 16 / 9)); padding: 12px 12px 16px; background: var(--paper); color: var(--ink); box-shadow: 0 12px 30px #0006; }
+.deck .tape { position: absolute; z-index: 1; width: 132px; top: -24px; left: calc(50% - 66px); rotate: -3deg; pointer-events: none; }
+.deck .screen { aspect-ratio: 16/9; background: #1c1f12; }
+.deck iframe { display: block; width: 100%; height: 100%; border: 0; }
+.deck .note { color: var(--copper); margin: 14px 4px 12px; max-width: none; text-align: center; }
+.deck .acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }

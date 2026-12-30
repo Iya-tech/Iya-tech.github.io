@@ -92,7 +92,7 @@ blockquote cite { display: block; margin-top: 12px; font: 400 17px/1.3 'Alegreya
 .about header { grid-area: hello; padding-top: 34px; } .about header .button { margin-top: 10px; } .about header p { margin: 16px 0 6px; font-size: 21px; line-height: 1.4; }
 .beside { grid-area: photo; position: sticky; top: 74px; margin-top: -14px; }
 .portrait { width: min(100%, 420px, 54vh); margin: 14px auto 0; padding: 12px; aspect-ratio: 4/5; object-fit: cover; object-position: 60% 100%; background: var(--paper); box-shadow: 0 2px 5px #3b2a1248, 0 12px 22px #3b2a121c; rotate: -2deg; }
-.cassette { position: relative; display: grid; grid-template-columns: 170px minmax(0, 11em); gap: 14px; align-items: center; justify-content: center; margin-top: -26px; text-decoration: none; }
+.cassette { scroll-margin-top: 60vh; position: relative; display: grid; grid-template-columns: 170px minmax(0, 11em); gap: 14px; align-items: center; justify-content: center; margin-top: -26px; text-decoration: none; }
 .cassette img { width: 100%; rotate: -6deg; transition: rotate .6s var(--settle), scale .6s var(--settle); }
 .cassette:hover img { rotate: 3deg; scale: 1.06; }
 .cassette .note { padding-top: 26px; text-decoration: underline; text-decoration-thickness: 1.5px; }
