@@ -14,6 +14,7 @@ It is made with plain HTML, CSS, and JavaScript, with no framework and no build 
 | Project, About, and Contact pages | `css/pages.css`, `js/pages.js` |
 | Paper objects used on several pages | `css/papers.css` |
 | Bigger screenshots, dragging, and the before and after slider | `js/zoom.js`, `js/drag.js`, `js/compare.js` |
+| The voice-over player | `js/player.js` |
 
 ## Credits
 
