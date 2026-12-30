@@ -92,7 +92,7 @@ blockquote cite { display: block; margin-top: 12px; font: 400 17px/1.3 'Alegreya
 .about header { grid-area: hello; padding-top: 34px; } .about header .button { margin-top: 10px; } .about header p { margin: 16px 0 6px; font-size: 21px; line-height: 1.4; }
 .beside { grid-area: photo; position: sticky; top: 74px; margin-top: -14px; }
 .portrait { width: min(100%, 420px, 54vh); margin: 14px auto 0; padding: 12px; aspect-ratio: 4/5; object-fit: cover; object-position: 60% 100%; background: var(--paper); box-shadow: 0 2px 5px #3b2a1248, 0 12px 22px #3b2a121c; rotate: -2deg; }
-.cassette { scroll-margin-top: 60vh; position: relative; display: grid; grid-template-columns: 170px minmax(0, 11em); gap: 14px; align-items: center; justify-content: center; margin-top: -26px; text-decoration: none; }
+.cassette { scroll-margin-top: 100vh; position: relative; display: grid; grid-template-columns: 170px minmax(0, 11em); gap: 14px; align-items: center; justify-content: center; margin-top: -26px; text-decoration: none; }
 .cassette img { width: 100%; rotate: -6deg; transition: rotate .6s var(--settle), scale .6s var(--settle); }
 .cassette:hover img { rotate: 3deg; scale: 1.06; }
 .cassette .note { padding-top: 26px; text-decoration: underline; text-decoration-thickness: 1.5px; }
@@ -130,7 +130,7 @@ blockquote cite { display: block; margin-top: 12px; font: 400 17px/1.3 'Alegreya
 @media (max-width: 860px) {
   .page { padding: 84px 20px 80px; }
   .project, .postcard { grid-template-columns: minmax(0, 1fr); }
-  .about { grid-template: "hello" "photo" "skills" "work" / minmax(0, 1fr); } .about header { padding-top: 0; } .beside { position: static; margin: 0 0 8px; } .portrait { width: min(94%, 400px); } .cassette { grid-template-columns: 150px minmax(0, 9.5em); } .cassette .note { font-size: 18px; }
+  .about { grid-template: "hello" "photo" "skills" "work" / minmax(0, 1fr); } .about header { padding-top: 0; } .beside { position: static; margin: 0 0 8px; } .portrait { width: min(94%, 400px); } .cassette { scroll-margin-top: 60vh; grid-template-columns: 150px minmax(0, 9.5em); } .cassette .note { font-size: 18px; }
   .postcard { width: 98%; margin-top: 44px; }
   .hero, .hero.packet, .hero.hangtag, .hero.matchbox, .hero.polaroid { position: relative; top: 0; margin: 4px auto 40px; }
   .hero { --size: min(80vw, 360px); } .hero.packet, .hero.hangtag, .hero.matchbox { --size: min(58vw, 250px); } .hero.polaroid { --size: min(86vw, 420px); }
