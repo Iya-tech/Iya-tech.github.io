@@ -3,11 +3,13 @@ import { startPages } from './pages.js';
 import { startZoom } from './zoom.js';
 import { startDrag } from './drag.js';
 import { startCompare } from './compare.js';
+import { startPlayer } from './player.js';
 
 startPages();
 startZoom();
 startDrag();
 startCompare();
+startPlayer();
 followPointer();
 startBook();
 
